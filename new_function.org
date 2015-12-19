@@ -1,0 +1,12 @@
+
+* Adding functionality 
+
+let's assume you want to add new simulator and call it SomeSimulator
+
+Frist, create file lib/simulators/SomeSimulator.py
+
+In there, you will have to inherit BaseSimulator and implement methods which it requires (see BaseSimulator.py) 
+
+next, import it in __init__.py and register it in run.py using simulator_router 
+
+same goes for animators and similar functionality 
