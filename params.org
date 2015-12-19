@@ -1,0 +1,122 @@
+
+* Defining parameters for simulation suite 
+
+When you want to run simulation, you have to define parameters in JSON file 
+
+Example of params.json 
+
+#+BEGIN_EXAMPLE
+  {
+          "height": "100",
+          "width": "100",
+          "iterations": "100",
+          "force": "linear",
+          "viscosity": 0.000001,
+          "simulator": "lbm", 
+          "domain": "blank",
+          "animator": "speed",
+          "animator_params": 
+          {
+                  "maximum": 20,
+                  "target_path": "frames"
+          },
+          "force_params": 
+          {
+                  "intensity": 200,
+                  "x": -1,
+                  "y": 49.5,
+                  "step": 0.1,
+                  "end_x": 40,
+                  "start_y": 40,
+                  "end_y": 60
+          }
+  }
+
+#+END_EXAMPLE
+
+Fields exaplnation: 
+
++ height, width - dimensions of the field
++ iterations - number of iterations to run
++ force - type of force, can be:
+  + linear
+  + halt_linear
+  + constant
+  + half_constant
+  + narrow_stream
+  + center_stream
++ viscosity - viscosity of the fluid if simulating newtonian flow
++ simulator - simulator type
+  + lbm - Lattice-Boltzmann simulator
+  + implicit - Stam's implicit simulator
+  + explicit - explicit treatment of Navier-Stokes equations
++ animator - type of animator to use
+  + density - shows scalar field of property such as density
+  + debug - outputs some debug information for LBM simulator
+  + speed - shows scalar field of speed
+  + waves - shows plot of variance during time
+  + field - shows vector field of velocity
+  + velocity_x - scalar field of x-component for velocity
+  + velocity_y - scalar field of y-component of velocity
+  + divergence - scalar field showing divergence
+  + pressure - pressure field
++ domain - Domain type to use
+  + blank - no obstacles
+  + circle - circle at the center
+  + square - square at the center
+  + slide - divided rectangle with tunnel
+  + wing - approximation of wing
++ animator_params - parameters for specific animator
+  + target_path - path where to save results
+  + maximum - maximum value to accept
++ force_params - parameters for force, see below 
+
+
+when you have configurations params and save it, for example, under params.json, you can run simulation with:
+
+#+BEGIN_SRC sh
+  python3 run.py params.json
+#+END_SRC
+
+* Force params 
+
+** linear 
+
++ intesity - intesity of the force
++ step - decreasing step of the linearity (if f = -kx + I, k is step)
+
+
+** half_linear 
+
++ intesity - same as for linear force
++ step - same as for linear force
++ end_x - position in which force ends acting
+
+
+** constant 
+
++ intesity - intesity of constant force which acts in x-direction
+
+
+** half_constant 
+
++ intesity - same as above
++ end_x - position in which force ends
+
+
+** narrow_stream 
+
++ intesity - intesity of force
++ end_x - ending position
++ start_y - starting y position
++ end_y - ending y position
+
+
+** center_stream 
+
+radial force 
+
++ intesity - initial intesity of force
++ x - x-coordinate of center
++ y - y-coordinate of center
+
